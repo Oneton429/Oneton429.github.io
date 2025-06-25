@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>华南农业大学抽选结果</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <style type="text/css">
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'メイリオ', 'Meiryo', sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+  line-height: 1.6;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  max-width: 800px;
+  width: 100%;
+  padding: 20px;
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin: 20px 0;
+}
+
+.result-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.university-header {
+  padding: 10px 0;
+}
+
+.university-name {
+  font-size: 24px;
+  font-weight: bold;
+  color: #39abab;
+  margin-bottom: 10px;
+}
+
+.date-range {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.note {
+  font-size: 12px;
+  color: #666;
+  margin-top: 5px;
+}
+
+.university-info {
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.divider {
+  height: 1px;
+  background-color: #ddd;
+  margin: 15px 0;
+  width: 100%;
+}
+
+.selection-info {
+  margin: 10px 0;
+}
+
+.selection-type {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.selection-label {
+  display: inline-block;
+  padding: 5px 15px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 14px;
+}
+
+.selection-detail {
+  font-size: 14px;
+}
+
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+
+.result-row {
+  display: flex;
+  border: 1px solid #ddd;
+}
+
+.result-cell {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-status {
+  width: 30%;
+  background-color: #f9f9f9;
+  font-size: 20px;
+  font-weight: bold;
+  border-right: 1px solid #ddd;
+}
+
+.result-message {
+  width: 70%;
+  font-size: 16px;
+}
+
+.details-button-container {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.details-button {
+  background-color: #f06292;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 15px 100px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.details-button:hover {
+  background-color: #ec407a;
+}
+
+/* 可编辑元素的样式 */
+.editable {
+  outline: none;
+  transition: background-color 0.2s;
+}
+
+.editable:hover {
+  background-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.editable:focus {
+  background-color: #fff;
+  box-shadow: 0 0 0 2px rgba(57, 171, 171, 0.3);
+}
+
+/* 保持按钮在编辑时的样式 */
+.details-button.editable:hover,
+.details-button.editable:focus {
+  background-color: #f06292;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .app {
+    padding: 15px;
+    margin: 10px;
+  }
+  
+  .university-name {
+    font-size: 20px;
+  }
+  
+  .date-range, .university-info {
+    font-size: 14px;
+  }
+  
+  .result-cell {
+    padding: 15px 10px;
+  }
+  
+  .result-status {
+    font-size: 18px;
+  }
+  
+  .result-message {
+    font-size: 14px;
+  }
+  
+  .details-button {
+    padding: 12px 80px;
+  }
+}
+  </style>
+</head>
+<body>
+  <div id="root">
+    <div class="app">
+      <div class="result-container">
+        <header class="university-header">
+          <h1 class="university-name editable" contenteditable="true">華南農業大學</h1>
+          <div class="date-range">
+            <p class="editable" contenteditable="true">2025/09/01(日) ~2029/07/01(日)</p>
+            <p class="note editable" contenteditable="true">※当選した公演日時を表示しています</p>
+          </div>
+          <div class="university-info">
+            <p class="editable" contenteditable="true">華南農業大学・農学部（廣東省）</p>
+          </div>
+        </header>
+        
+        <div class="divider"></div>
+        
+        <div class="selection-info">
+          <div class="selection-type">
+            <span class="selection-label editable" contenteditable="true">抽選</span>
+            <span class="selection-detail editable" contenteditable="true">&lt;第一志願&gt;最速先行抽選</span>
+          </div>
+        </div>
+        
+        <div class="result-table">
+          <div class="result-row">
+            <div class="result-cell result-status">
+              <span class="status-text editable" contenteditable="true">落選</span>
+            </div>
+            <div class="result-cell result-message">
+              <span class="message-text editable" contenteditable="true">チケットをご用意できませんでした</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="details-button-container">
+          <button class="details-button editable" contenteditable="true">詳細</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+// 处理可编辑内容
+document.addEventListener('DOMContentLoaded', function() {
+  // 获取所有可编辑元素
+  const editableElements = document.querySelectorAll('.editable');
+  
+  // 为每个可编辑元素添加事件监听器
+  editableElements.forEach(element => {
+    // 保存原始内容，以便在需要时恢复
+    element.dataset.originalContent = element.textContent;
+    
+    // 添加焦点事件
+    element.addEventListener('focus', function() {
+      // 可以在这里添加获得焦点时的额外行为
+    });
+    
+    // 添加失去焦点事件
+    element.addEventListener('blur', function() {
+      // 可以在这里添加保存内容的逻辑
+      console.log('内容已更改:', this.textContent);
+    });
+    
+    // 添加键盘事件，处理Enter键
+    element.addEventListener('keydown', function(e) {
+      // 如果是按钮，则阻止Enter键创建新行
+      if (this.tagName === 'BUTTON' && e.key === 'Enter') {
+        e.preventDefault();
+        this.blur();
+      }
+    });
+  });
+  
+  // 防止按钮在编辑时被点击触发
+  const editableButtons = document.querySelectorAll('button.editable');
+  editableButtons.forEach(button => {
+    button.addEventListener('click', function(e) {
+      if (document.activeElement === this) {
+        // 如果按钮正在被编辑，阻止点击事件
+        e.preventDefault();
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
