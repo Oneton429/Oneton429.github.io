@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="ja-JP">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>华南农业大学抽选结果</title>
+  <meta name="author" content="Oneton">
+  <title>抽选结果</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
   <style type="text/css">
 * {
@@ -183,27 +184,27 @@ body {
     padding: 15px;
     margin: 10px;
   }
-  
+
   .university-name {
     font-size: 20px;
   }
-  
+
   .date-range, .university-info {
     font-size: 14px;
   }
-  
+
   .result-cell {
     padding: 15px 10px;
   }
-  
+
   .result-status {
     font-size: 18px;
   }
-  
+
   .result-message {
     font-size: 14px;
   }
-  
+
   .details-button {
     padding: 12px 80px;
   }
@@ -224,16 +225,16 @@ body {
             <p class="editable" contenteditable="true">華南農業大学・農学部（廣東省）</p>
           </div>
         </header>
-        
+
         <div class="divider"></div>
-        
+
         <div class="selection-info">
           <div class="selection-type">
             <span class="selection-label editable" contenteditable="true">抽選</span>
             <span class="selection-detail editable" contenteditable="true">&lt;第一志願&gt;最速先行抽選</span>
           </div>
         </div>
-        
+
         <div class="result-table">
           <div class="result-row">
             <div class="result-cell result-status">
@@ -244,7 +245,7 @@ body {
             </div>
           </div>
         </div>
-        
+
         <div class="details-button-container">
           <button class="details-button editable" contenteditable="true">詳細</button>
         </div>
@@ -256,23 +257,23 @@ body {
 document.addEventListener('DOMContentLoaded', function() {
   // 获取所有可编辑元素
   const editableElements = document.querySelectorAll('.editable');
-  
+
   // 为每个可编辑元素添加事件监听器
   editableElements.forEach(element => {
     // 保存原始内容，以便在需要时恢复
     element.dataset.originalContent = element.textContent;
-    
+
     // 添加焦点事件
     element.addEventListener('focus', function() {
       // 可以在这里添加获得焦点时的额外行为
     });
-    
+
     // 添加失去焦点事件
     element.addEventListener('blur', function() {
       // 可以在这里添加保存内容的逻辑
       console.log('内容已更改:', this.textContent);
     });
-    
+
     // 添加键盘事件，处理Enter键
     element.addEventListener('keydown', function(e) {
       // 如果是按钮，则阻止Enter键创建新行
@@ -282,7 +283,7 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
   });
-  
+
   // 防止按钮在编辑时被点击触发
   const editableButtons = document.querySelectorAll('button.editable');
   editableButtons.forEach(button => {
